@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo de Baloncesto Cabañas 2025</title>
+    <style>
+        :root {
+            --gold: linear-gradient(135deg, #FFD700 0%, #DAA520 100%);
+            --silver: linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 100%);
+            --bronze: linear-gradient(135deg, #CD7F32 0%, #8C6B46 100%);
+            --playoffs: linear-gradient(135deg, #4CAF50 0%, #2E8B57 100%);
+            --mid-table: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            --relegation: linear-gradient(135deg, #FF6B6B 0%, #DC143C 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .tournament-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #1a2a6c;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .standings-container {
+            padding: 2rem;
+        }
+        
+        .standings-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .standings-table thead th {
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .standings-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .standings-table tbody tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .standings-table td {
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .position {
+            font-weight: bold;
+            font-size: 1.3rem;
+            width: 60px;
+        }
+        
+        .team-name {
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding-left: 2rem;
+        }
+        
+        .champion { background: var(--gold); color: #000; font-weight: bold; }
+        .top3 { background: var(--silver); color: white; }
+        .playoffs { background: var(--playoffs); color: white; }
+        .mid-table { background: var(--mid-table); color: white; }
+        .relegation { background: var(--relegation); color: white; }
+        
+        .positive { color: #2ecc71; font-weight: bold; }
+        .negative { color: #e74c3c; font-weight: bold; }
+        
+        .stats-highlight {
+            font-weight: bold;
+            background: #f8f9fa;
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .standings-table {
+                font-size: 0.9rem;
+            }
+            
+            .standings-table td {
+                padding: 0.8rem;
+            }
+            
+            .team-name {
+                padding-left: 1rem;
+                font-size: 1rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Torneo de Baloncesto 2025</h1>
+            <h2>Sub Federación de Baloncesto Cabañas - Apertura 2025</h2>
+        </header>
+        
+        <div class="tournament-info">
+            <h3>Tabla de Posiciones - Masculino</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>📅 Temporada:</strong> Apertura 2025
+                </div>
+                <div class="info-item">
+                    <strong>🏆 Equipos:</strong> 8 equipos
+                </div>
+                <div class="info-item">
+                    <strong>⚡ Sistema de Puntos:</strong> 2 por victoria, 1 por derrota
+                </div>
+            </div>
+        </div>
+        
+        <div class="standings-container">
+            <table class="standings-table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Equipo</th>
+                        <th>PJ</th>
+                        <th>PG</th>
+                        <th>PP</th>
+                        <th>PF</th>
+                        <th>PC</th>
+                        <th>Dif</th>
+                        <th>Pts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="champion">
+                        <td class="position">1</td>
+                        <td class="team-name">SECTOR MERCADO</td>
+                        <td>5</td>
+                        <td>5</td>
+                        <td>0</td>
+                        <td>358</td>
+                        <td>312</td>
+                        <td class="positive">+46</td>
+                        <td class="stats-highlight">10</td>
+                    </tr>
+                    <tr class="top3">
+                        <td class="position">2</td>
+                        <td class="team-name">STA PROFES</td>
+                        <td>5</td>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>400</td>
+                        <td>336</td>
+                        <td class="positive">+64</td>
+                        <td class="stats-highlight">9</td>
+                    </tr>
+                    <tr class="top3">
+                        <td class="position">3</td>
+                        <td class="team-name">CRUZ ROJA</td>
+                        <td>5</td>
+                        <td>3</td>
+                        <td>2</td>
+                        <td>343</td>
+                        <td>309</td>
+                        <td class="positive">+34</td>
+                        <td class="stats-highlight">8</td>
+                    </tr>
+                    <tr class="playoffs">
+                        <td class="position">4</td>
+                        <td class="team-name">EMPRESA PRIVADA</td>
+                        <td>5</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>335</td>
+                        <td>323</td>
+                        <td class="positive">+12</td>
+                        <td class="stats-highlight">7</td>
+                    </tr>
+                    <tr class="mid-table">
+                        <td class="position">5</td>
+                        <td class="team-name">ALCALDIA</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>272</td>
+                        <td>243</td>
+                        <td class="positive">+29</td>
+                        <td class="stats-highlight">6</td>
+                    </tr>
+                    <tr class="mid-table">
+                        <td class="position">6</td>
+                        <td class="team-name">SALUD</td>
+                        <td>5</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>401</td>
+                        <td>384</td>
+                        <td class="positive">+17</td>
+                        <td class="stats-highlight">7</td>
+                    </tr>
+                    <tr class="relegation">
+                        <td class="position">7</td>
+                        <td class="team-name">EDUC-ANDA</td>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>3</td>
+                        <td>229</td>
+                        <td>292</td>
+                        <td class="negative">-63</td>
+                        <td class="stats-highlight">5</td>
+                    </tr>
+                    <tr class="relegation">
+                        <td class="position">8</td>
+                        <td class="team-name">JUSTICIA</td>
+                        <td>5</td>
+                        <td>0</td>
+                        <td>5</td>
+                        <td>248</td>
+                        <td>392</td>
+                        <td class="negative">-144</td>
+                        <td class="stats-highlight">5</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #FFD700 0%, #DAA520 100%);"></div>
+                    <span>1° Lugar</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 100%);"></div>
+                    <span>2°-3° Lugar</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #4CAF50 0%, #2E8B57 100%);"></div>
+                    <span>Playoffs</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);"></div>
+                    <span>Media Tabla</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #FF6B6B 0%, #DC143C 100%);"></div>
+                    <span>Últimos Lugares</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Sub Federación de Baloncesto Cabañas - Torneo Apertura 2025</p>
+            <p>Sistema de puntos: 2 puntos por victoria, 1 punto por derrota</p>
+        </footer>
+    </div>
+</body>
+</html>
